@@ -272,6 +272,51 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .seg input:checked+label{background:var(--charcoal);color:var(--ivory);border-color:var(--charcoal)}
 .seg input:focus-visible+label{outline:2px solid var(--terracotta);outline-offset:2px}
 .obs-opts{display:flex;flex-direction:column;gap:8px}
+.nudge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--card);border:1px dashed var(--terracotta);border-radius:16px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.nudge > span:first-of-type{flex:1;min-width:200px}
+.welcome-list{list-style:none;padding:0;margin:12px 0;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.welcome-list li{display:flex;gap:10px;align-items:flex-start}
+.ver{margin-top:14px;text-align:center;font-size:12px}
+.verbtn{color:var(--muted)!important;font-weight:400!important}
+.infobox{white-space:pre-wrap;word-break:break-all;background:var(--beige);border-radius:12px;padding:10px;font-size:12px;font-family:var(--f-mono)}
+.cm-block{position:fixed;inset:0;z-index:100;background:transparent}
+.cm-hole{position:fixed;z-index:101;border-radius:16px;box-shadow:0 0 0 9999px rgba(24,16,10,.66);pointer-events:none;transition:all .35s ease;outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+.cm-hole.none{width:0!important;height:0!important;left:50%!important;top:45%!important;outline:none}
+.cm-tip{position:fixed;z-index:102;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));max-width:420px;margin:0 auto;background:var(--card);color:var(--charcoal);border-radius:20px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px;transition:top .35s ease,bottom .35s ease}
+.cm-tip h3{font-size:18px;margin:0}
+.cm-tip p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.cm-dots{display:flex;gap:5px}
+.cm-dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.cm-dots i.on{width:18px;border-radius:3px;background:var(--terracotta)}
+.cm-foot{display:flex;align-items:center;gap:8px}
+.cm-foot .sp{flex:1}
+.cm-arrow{position:absolute;left:var(--ax,50%);width:14px;height:14px;background:var(--card);transform:translateX(-50%) rotate(45deg)}
+.cm-arrow.up{top:-7px}.cm-arrow.down{bottom:-7px}
+@media (prefers-reduced-motion: reduce){.cm-hole,.cm-tip{transition:none}}
+.life{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.lf-ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:8px}
+.lf-ch b{font-size:15px}
+.lf-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--terracotta);color:#fff;font-size:12px;font-weight:600;align-self:center}
+.lf-list{display:flex;flex-direction:column;gap:6px}
+.lf-it{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:6px 10px 6px 6px;background:var(--card)}
+.lf-it .ch-wrap{width:64px}
+.lf-it.lf-best{border-color:var(--terracotta);box-shadow:inset 0 0 0 1px var(--terracotta)}
+.lf-it.lf-side{border-style:dashed;opacity:.92}
+.lf-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lf-todo{color:var(--muted)}
+.lf-sub{margin:14px 0 8px;font-size:14px}
+.howto{display:flex;flex-direction:column;gap:8px}
+.ht-row{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card)}
+.ht-row.ht-best{border-color:var(--terracotta);box-shadow:inset 0 0 0 1px var(--terracotta)}
+.ht-h{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ht-row dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:13px}
+.ht-row dt{color:var(--muted)}
+.ht-row dd{margin:0;min-width:0}
+.ht-tips{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.qq-help{font-size:12px;font-weight:400!important;margin-left:4px}
+details.evidence{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+details.evidence > summary{cursor:pointer;list-style:none;padding:8px 0}
+details.evidence > summary::-webkit-details-marker{display:none}
 .labbox{border:1px dashed var(--terracotta);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
 .labrow{gap:6px;align-items:center}
 .obs-opts input{position:absolute;opacity:0;pointer-events:none}
@@ -361,7 +406,12 @@ const CLAY_TYPES = {
   earthenware:{lab:"옹기토·테라코타", win:{lo:.9, mid:1, hi:1.15}, rimFirst:false, ev:"추정"},
   unknown:{lab:"모름", win:{lo:.7, mid:.95, hi:1.1}, rimFirst:false, ev:"흙을 몰라서 범위를 넓게"}
 };
-const BUILTIN_CLAYS = [{id:"d1", name:"D1 백자토", type:"porcelain", builtin:true}];
+const BUILTIN_CLAYS = [
+  {id:"d1", name:"D1 백자토", type:"porcelain", builtin:true},
+  {id:"porc", name:"백자토 (다른 제품)", type:"porcelain", builtin:true},
+  {id:"stone", name:"조합토·분청토", type:"stoneware", builtin:true},
+  {id:"earth", name:"옹기토·테라코타", type:"earthenware", builtin:true}
+];
 const SIZE = {
   small:{lab:"작음", sub:"10cm 미만", lo:.8, mid:.9, hi:1},
   medium:{lab:"보통", sub:"10~20cm", lo:.9, mid:1, hi:1.1},
@@ -396,8 +446,8 @@ function rateOf(st){
   if(c === "none") return {lo:.8, mid:1, hi:1.25, ev:"EXP-003: 일반 흙 36~40h 노출 시 과건조", grade:"ok"};
   if(c === "unknown" || s === "unknown") return {lo:0, mid:.4, hi:1.1, ev:"보관 조건이 기록되지 않음", grade:"unk"};
   if(s === "sealed"){
-    if(c === "plastic") return {lo:0, mid:.02, hi:.05, ev:"EXP-004: 7일 후에도 거의 그대로", grade:"ok"};
-    if(c === "styro") return {lo:0, mid:.04, hi:.1, ev:"EXP-002: 2일 동안 거의 안 마름", grade:"ok"};
+    if(c === "plastic") return {lo:0, mid:.01, hi:.03, ev:"EXP-004: 7일 후에도 거의 그대로 · 10/24~26 이틀간 상태 유지", grade:"ok"};
+    if(c === "styro") return {lo:.01, mid:.03, hi:.08, ev:"EXP-007: 16일 뒤 조금 축축, 23일 뒤 딱 좋음 (노출건조의 약 2~6%)", grade:"ok"};
     if(c === "vinyl") return {lo:.01, mid:.06, hi:.15, ev:"추정 · 실험 없음", grade:"est"};
     return {lo:.03, mid:.12, hi:.3, ev:"추정 · 종이 박스는 수분을 흡수할 수 있음", grade:"est"};
   }
@@ -730,70 +780,11 @@ function signIn(u, keep){
   USER = u; POTS = lsGet(potsKey(u.id), []); BATCHES = lsGet(batchKey(u.id), []); if(!Array.isArray(BATCHES)) BATCHES = []; V.batch = null;
   if(keep) lsSet(CUR_KEY, u.id); else lsDel(CUR_KEY);
   V.tab = "studio"; V.detail = null; LV.err = ""; LV.fails = 0;
-  const fixed = applyDataFixes();
+  if(lsGet(labKey(u.id), false)) lsSet(DEV_KEY, true);
   render(); window.scrollTo(0, 0); scheduleSync();
-  if(fixed) setTimeout(() => toast(fixed), 400);
+  if(!lsGet(onbKey(u.id), false) && !READONLY){ if(POTS.length) lsSet(onbKey(u.id), true); else setTimeout(() => openSheet("welcome", {}), 250); }
 }
-/* One-time corrections the user reported in chat. Each runs once per user, only touches matching pots, and skips if similar records already exist. */
-function applyDataFixes(){
-  return [fix20261025(), fix20261028()].filter(Boolean).join(" · ");
-}
-/* 10/28: two EXP cups formed ~21:27 were stamped "습함" but the shelf read 42% · 17.8°C (no reclaim clay nearby). */
-function fix20261028(){
-  const key = "claygotchi.fix.20261028." + USER.id;
-  if(lsGet(key, false)) return "";
-  const T = s => new Date(s + "+09:00").getTime();
-  const from = T("2026-10-28T21:15:00"), to = T("2026-10-28T21:45:00"), read = T("2026-10-28T22:48:00"), after = T("2026-10-28T22:00:00");
-  const reading = {rh:42, temp:17.8};
-  const cups = POTS.filter(p => p.kind === "cup" && p.formedAt >= from && p.formedAt <= to);
-  if(!cups.length) return "";
-  let n = 0;
-  for(const p of cups){
-    let ch = false;
-    for(const e of p.events) if(e.type === "env" && e.at >= from && e.at <= to && e.env !== "dry"){ e.env = "dry"; e.rh = reading.rh; e.temp = reading.temp; ch = true; }
-    if(!p.events.some(e => e.type === "env" && e.at >= from && e.at <= to)){ p.events.push({id:uid(), type:"env", at:p.formedAt, env:"dry", ...reading}); ch = true; }
-    if(p.lab && p.exp === "EXP-006"){ p.exp = "EXP-007"; ch = true; }
-    if(ch){ p.updatedAt = Date.now(); n++; }
-  }
-  const cur = getEnvReading();
-  if(!(cur && cur.at >= after)){
-    lsSet(envKey(USER.id), "dry"); lsSet(envReadKey(USER.id), {...reading, at:read});
-    for(const p of POTS){
-      if(!isDrying(p) || cups.includes(p)) continue;
-      if(p.events.some(e => e.type === "env" && e.at >= after)) continue;
-      p.events.push({id:uid(), type:"env", at:read, env:"dry", ...reading}); p.updatedAt = Date.now();
-    }
-  }
-  lsSet(key, true); lsSet(potsKey(USER.id), POTS);
-  return n ? `📝 10/28 컵 ${n}개: 작업실 공기를 건조(42% · 17.8°C)로 고치고 EXP-007로 바꿨어요` : "";
-}
-function fix20261025(){
-  const key = "claygotchi.fix.20261025." + USER.id;
-  if(lsGet(key, false)) return "";
-  const satMove = new Date("2026-10-24T13:55:00+09:00").getTime(), sunCheck = new Date("2026-10-25T13:55:00+09:00").getTime();
-  const near = (p, type, t, hrs) => (p.events || []).some(e => e.type === type && Math.abs(e.at - t) < hrs * H);
-  const bowlFrom = new Date("2026-10-23T20:30:00+09:00").getTime(), bowlTo = new Date("2026-10-23T22:30:00+09:00").getTime();
-  const isCup = p => p.id === "exp002-cup" || p.name === "EXP-002 컵";
-  const isBowl = p => p.kind === "bowl" && p.formedAt >= bowlFrom && p.formedAt <= bowlTo;
-  let nCup = 0, nBowl = 0;
-  for(const p of POTS){
-    const cup = isCup(p), bowl = isBowl(p);
-    if(!cup && !bowl) continue;
-    if((p.events || []).some(e => e.type === "trim" && e.at < sunCheck)) continue;
-    let changed = false;
-    if(!near(p, "storage", satMove, 6)){ p.events.push({id:uid(), type:"storage", at:satMove, approxH:.5, container:"plastic", seal:"sealed", orient:"flip"}); changed = true; }
-    if(!near(p, "obs", sunCheck, 2)){
-      const ev = cup
-        ? {id:uid(), type:"obs", at:sunCheck, approxH:.5, level:"firm", rim:"same", note:"사용자 보고(10/25): 단단함. 깎을 수 없을 만큼 말랐다면 이 기록을 지우고 '너무 말랐어요'로 다시 기록"}
-        : {id:uid(), type:"obs", at:sunCheck, approxH:.5, level:"ready", rim:"wetter", note:"사용자 보고(10/25): 굽은 딱 좋음, 입구(전)는 누르면 변형될 만큼 덜 마름 (뒤집어 밀폐한 영향)"};
-      ev.pred = predSnap(p, sunCheck); p.events.push(ev); changed = true;
-    }
-    if(changed){ p.updatedAt = Date.now(); cup ? nCup++ : nBowl++; }
-  }
-  if(!nCup && !nBowl) return "";
-  lsSet(key, true); lsSet(potsKey(USER.id), POTS);
-  return `📝 알려 주신 대로 고쳤어요: 토요일 13:55 플라스틱 밀폐·뒤집음, 오늘 확인 (${[nCup && `컵 ${nCup}`, nBowl && `보울 ${nBowl}`].filter(Boolean).join(", ")})`;
-}
+
 function signOut(){
   nativeClear();
   USER = null; POTS = []; BATCHES = []; lsDel(CUR_KEY); closeSheet();
@@ -809,26 +800,6 @@ async function savePot(p){
   return true;
 }
 async function removePot(id){ POTS = POTS.filter(p => p.id !== id); saveLocal(); render(); }
-
-/* ───────── EXP-002 import (user's own recorded data) ───────── */
-function exp002Pots(){
-  const formed = new Date("2026-10-20T15:00:00+09:00").getTime();
-  const wed = new Date("2026-10-21T15:00:00+09:00").getTime();
-  const base = (id, name, kind, store) => ({
-    id, name, kind, clay:"wet", thick:"unknown", count:null, exp:"EXP-002",
-    note:"컵·보울 합계 3개로 기록. 개수별 구분과 정확한 시간은 미기록이에요.",
-    formedAt:formed, formedApproxH:9, status:"active", createdAt:Date.now(),
-    events:[
-      {id:id+"e1", type:"storage", at:formed, approxH:9, container:"none", seal:"partial", orient:"unknown"},
-      {id:id+"e2", type:"obs", at:wed, approxH:9, level:"soaked", note:"두꺼운 부분에서 슬립이 묻어남. 수분이 상당히 많음."},
-      {id:id+"e3", type:"storage", at:wed + 60000, approxH:9, ...store}
-    ]
-  });
-  return [
-    base("exp002-cup", "EXP-002 컵", "cup", {container:"box", seal:"partial", orient:"flip"}),
-    base("exp002-bowl", "EXP-002 보울", "bowl", {container:"styro", seal:"sealed", orient:"flip"})
-  ];
-}
 
 /* ───────── quick-entry helpers ───────── */
 const prefsKey = id => "claygotchi.prefs." + id, envKey = id => "claygotchi.env." + id;
@@ -858,7 +829,10 @@ async function setStudioEnv(env, reading = null){
 }
 /* ───────── 실험 모드: 무게·바닥 두께·마른 무게 기록, CSV 내보내기 ───────── */
 const labKey = id => "claygotchi.lab." + id;
-const isLab = () => !!(USER && lsGet(labKey(USER.id), false));
+/* Developer mode (per device): hidden unless unlocked by tapping the version 7 times and entering DEV_CODE. Not security, just keeps lab tools out of testers' way. */
+const APP_VER = "0.9 베타", DEV_KEY = "claygotchi.dev", DEV_CODE = "1250";
+const isDev = () => !!lsGet(DEV_KEY, false);
+const isLab = () => !!(USER && isDev() && lsGet(labKey(USER.id), false));
 const isLabPot = p => isLab() && p && p.lab;
 const numIn = (root, sel) => { const el = root.querySelector(sel); if(!el) return null; const n = parseFloat(el.value); return isFinite(n) && n > 0 ? Math.round(n * 10) / 10 : null; };
 function wInfo(pot, w){
@@ -1084,7 +1058,7 @@ function card(pot, now){
       <div><div class="k">현재 보관${pot.status === "trimmed" || READONLY ? "" : ` · <button class="linkbtn" data-act="store" data-id="${esc(pot.id)}">바꾸기</button>`}</div><div class="v">${esc(storageLabel(P.cur || currentStorage(pot, now)))}</div></div>
       <div><div class="k">마지막 확인</div><div class="v">${esc(lastObsText(P, now))}</div></div>
     </div>
-    ${pot.status === "trimmed" ? stageActs(pot, "acts", "btn sm terra") : `<div class="quickq ${P.state === "UNKNOWN" ? "ask" : ""}"><div class="qq-h">${P.state === "UNKNOWN" ? "❓ 지금 상태를 알려 주세요. 굽·바닥을 만져 보니…" : "✋ 방금 만져 봤다면, 굽·바닥은 어때요?"}</div><div class="acts quick" role="group" aria-label="굽·바닥 상태 기록">${QUICK.map(([lv, e, l]) => `<button class="qbtn" data-act="quickObs" data-id="${esc(pot.id)}" data-lv="${lv}" aria-label="${l} 기록하기">${e}<small>${l}</small></button>`).join("")}</div></div>`}
+    ${pot.status === "trimmed" ? stageActs(pot, "acts", "btn sm terra") : `<div class="quickq ${P.state === "UNKNOWN" ? "ask" : ""}"><div class="qq-h">${P.state === "UNKNOWN" ? "❓ 지금 상태를 알려 주세요. 굽·바닥을 만져 보니…" : "✋ 방금 만져 봤다면, 굽·바닥은 어때요?"} <button class="linkbtn qq-help" data-act="howto">어떻게 판단해요?</button></div><div class="acts quick" role="group" aria-label="굽·바닥 상태 기록">${QUICK.map(([lv, e, l]) => `<button class="qbtn" data-act="quickObs" data-id="${esc(pot.id)}" data-lv="${lv}" aria-label="${l} 기록하기">${e}<small>${l}</small></button>`).join("")}</div></div>`}
   </article>`;
 }
 
@@ -1099,11 +1073,11 @@ function studio(now){
   const head = `<header class="top"><div class="brand"><span class="eyebrow">My Pottery Studio · <button class="linkbtn" data-act="account" aria-label="계정 메뉴">${esc(USER ? USER.nick : "")}님 ▾</button></span><h1>Claygotchi</h1><span class="tag">내 기물들은 지금 어떤 상태이고, 언제 가면 될까?</span></div>
     <button class="btn primary" data-act="add" ${READONLY ? "disabled" : ""}>＋ 기물 등록</button></header>`;
   if(MODE === "loading") return head + `<div class="empty"><div style="width:120px">${potSVG("bowl","UNKNOWN",{paused:true})}</div><p class="muted">작업실을 불러오는 중이에요…</p></div>`;
-  if(!POTS.length) return head + `<div class="empty">
+  if(!POTS.length) return head + nudges(now) + `<div class="empty">
       <div class="row" style="gap:4px">${["cup","bowl","vase"].map(k => `<div style="width:84px">${potSVG(k,"UNKNOWN",{paused:true})}</div>`).join("")}</div>
       <h2 style="font-size:20px">아직 작업실이 비어 있어요</h2>
-      <p class="muted small" style="max-width:300px">오늘 성형한 기물을 등록하면 기물마다 상태 카드가 생겨요. 실험 노트의 EXP-002 기물도 바로 가져올 수 있어요.</p>
-      <div class="row"><button class="btn primary" data-act="add">＋ 첫 기물 등록</button><button class="btn" data-act="import">EXP-002 기물 가져오기</button></div></div>`;
+      <p class="muted small" style="max-width:300px">오늘 성형한 기물을 등록하면 기물마다 상태 카드가 생겨요. 작업실에서 만져 보고 상태를 누를수록 내 작업실에 맞게 예측이 좁혀져요.</p>
+      <div class="row"><button class="btn primary" data-act="add">＋ 첫 기물 등록</button><button class="btn" data-act="tour">사용법 보기</button></div></div>`;
 
   // summary
   const ready = preds.filter(x => ["READY","URGENT"].includes(x.P.state));
@@ -1134,7 +1108,7 @@ function studio(now){
       <div class="small">묶음 대표 상태: <b>${ST[bs.head].e} ${ST[bs.head].lab}</b>${bs.next ? ` · 가장 빠른 예상 ${fmt(bs.next.P.tS.mid)} (${esc(bs.next.p.name)})` : ""}</div>` : `<p class="small muted" style="margin:0">아직 기물이 없어요. ‘이름 바꾸기·기물 고르기’에서 넣어 주세요.</p>`}
       <div class="row"><button class="btn sm" data-act="pinBatch">${isPinned("batch", V.batch) ? "✓ 위젯에 표시 중 · 해제" : "📱 위젯에 이 묶음 표시"}</button><button class="btn sm ghost" data-act="editBatch">이름 바꾸기·기물 고르기</button></div></section>`;
   }
-  return head + bar + bpanel + summary + (active.length ? list : `<p class="muted">${V.batch ? "이 묶음에 관리 중인 기물이 없어요." : "관리 중인 기물이 없어요."}</p>`) + doneHtml + modeNote;
+  return head + nudges(now) + bar + bpanel + summary + (active.length ? list : `<p class="muted">${V.batch ? "이 묶음에 관리 중인 기물이 없어요." : "관리 중인 기물이 없어요."}</p>`) + doneHtml + modeNote;
 }
 
 function chartSVG(pot, P, now){
@@ -1391,6 +1365,71 @@ const EXPS = [
     "10/24(토) 13:49 굽·바닥 딱 좋아요 (약 16.6시간) · 선반 습도 70%"],
     fact:"일반 흙 노출건조 적정 시작(가정 14~24시간)에 대한 첫 실제 기준점. 중간 예상(18시간)보다 조금 빨랐음."}
 ];
+/* ───────── guide: how to judge state, storage summary, FAQ ───────── */
+const HOWTO = {
+  soaked:{press:"손가락이 쑥 들어가고 슬립이 묻어나요", color:"진하고 번들거려요", cold:"차갑고 축축해요", trim:"깎을 수 없어요. 들면 휘어요"},
+  damp:{press:"손에 묻진 않지만 누르면 자국이 남아요", color:"아직 진해요", cold:"차가워요", trim:"형태가 밀리고 흙이 질척하게 붙어요"},
+  ready:{press:"겉이 단단해서 눌러도 자국이 거의 안 남아요. 손톱으로 긁으면 자국이 나요", color:"아직 진해요", cold:"아직 차가워요", trim:"리본처럼 길게 말려 나와요"},
+  firm:{press:"손톱 자국도 잘 안 남아요", color:"가장자리부터 밝아져요", cold:"살짝 차가워요", trim:"부스러기가 짧게 끊겨요"},
+  over:{press:"돌처럼 단단해요", color:"하얗게 밝아요", cold:"차갑지 않아요 (방 온도)", trim:"가루만 나오고 날이 튀어요"}
+};
+function howToHtml(){
+  return `<div class="howto">${Object.entries(OBS).map(([k, o]) => `<div class="ht-row ${k === "ready" ? "ht-best" : ""}">
+      <div class="ht-h">${o.e} <b>${o.lab}</b>${k === "ready" ? ` <span class="chip">굽깎기 적정</span>` : ""}</div>
+      <dl><dt>눌러 보면</dt><dd>${HOWTO[k].press}</dd><dt>색</dt><dd>${HOWTO[k].color}</dd><dt>온도</dt><dd>${HOWTO[k].cold}</dd><dt>깎으면</dt><dd>${HOWTO[k].trim}</dd></dl></div>`).join("")}</div>
+    <ul class="small ht-tips">
+      <li><b>굽·바닥(제일 두꺼운 곳)</b>을 기준으로 골라요. 입구는 따로 "입구는?"에 적어요.</li>
+      <li><b>차가운지</b>가 가장 좋은 힌트예요. 물이 아직 마르는 중이면 만졌을 때 차가워요. 손등이나 볼에 살짝 대 보면 잘 느껴져요. 단단한데 차가우면 딱 좋은 때, 단단한데 미지근하면 지나간 거예요.</li>
+      <li>"단단하면 너무 마른 것"이 아니에요. <b>겉이 단단해야 깎기 좋아요.</b> 헷갈리면 두 단계 중 덜 마른 쪽을 눌러요.</li>
+    </ul>`;
+}
+function storageHelpHtml(){
+  const rows = [["노출건조", {container:"none"}], ["상자 · 뚜껑 반 열기", {container:"box", seal:"partial"}], ["상자 · 뚜껑 닫기", {container:"box", seal:"closed"}], ["스티로폼 · 완전 밀폐", {container:"styro", seal:"sealed"}], ["플라스틱 통 · 완전 밀폐", {container:"plastic", seal:"sealed"}]];
+  const days = m => { const d = 1 / m; return d < 1.5 ? "하루" : d < 14 ? `약 ${Math.round(d)}일` : d < 60 ? `약 ${Math.round(d / 7)}주` : "두 달 이상"; };
+  return `<div class="tbl-wrap"><table><thead><tr><th>보관</th><th>노출건조 하루만큼 마르는 데</th></tr></thead><tbody>${rows.map(([n, ch]) => `<tr><td>${n}</td><td>${days(Math.max(rateOf(ch).mid, .005))}</td></tr>`).join("")}</tbody></table></div>
+    <p class="xs muted">만든 사람 작업실 기준 대략값이에요. 밀폐해 둔 기물도 확인하려고 열 때마다 조금씩 말라요. 바로 옆에서 젖은 흙을 말리면 주변이 습해져 더 천천히 말라요.</p>`;
+}
+const FAQ = [
+  ["기록은 어디에 저장돼요?", "이 휴대폰(브라우저) 안에만 저장돼요. 서버가 없어서 만든 사람도 볼 수 없어요."],
+  ["휴대폰을 바꾸거나 다른 기기에서 보고 싶어요", "계정 메뉴 → ‘백업 텍스트 복사’를 하고, 새 기기에서 같은 닉네임으로 가입한 뒤 ‘붙여넣기’를 하면 옮겨져요."],
+  ["예측 범위가 왜 이렇게 넓어요?", "처음엔 내 작업실의 습도·흙·손 두께를 몰라서 넓게 잡아요. 만져 보고 상태를 누를 때마다 그 시점부터 다시 계산해서 좁혀져요."],
+  ["‘판단 보류’는 뭐예요?", "빨리 마른 경우와 늦게 마른 경우가 너무 달라서, 맞히는 척하지 않고 기록을 부탁하는 상태예요. 한 번 만져 보고 누르면 풀려요."],
+  ["밀폐해 두면 언제까지 괜찮아요?", "만든 사람 작업실에서는 플라스틱·스티로폼 밀폐로 며칠은 거의 그대로였고, 스티로폼은 3주 만에 딱 좋아진 적도 있어요. 확인하려고 열 때마다 조금씩 말라요."],
+  ["작업실 공기는 언제 바꿔요?", "습도계가 있으면 숫자를 넣고, 없으면 난방을 켜거나 비가 올 때처럼 평소와 다를 때 바꿔요. 젖은 흙 바로 옆은 습도가 크게 올라가요."],
+  ["기록이 지워질 수도 있어요?", "사파리에서 그냥 쓰면 오래 안 열 때 지워질 수 있어요. 홈 화면에 추가해서 쓰고, 가끔 백업해 두세요."]
+];
+function faqHtml(){ return `<div class="list">${FAQ.map(([q, a]) => `<details class="exp"><summary><b style="font-weight:500">${q}</b></summary><p class="small" style="margin:8px 0 0">${a}</p></details>`).join("")}</div>`; }
+function howtoSheet(){ return `<div class="sheet" role="dialog" aria-label="상태 고르는 법"><h2>✋ 어떻게 판단해요?</h2>${howToHtml()}<div class="sheet-acts"><button class="btn" data-act="close">닫기</button></div></div>`; }
+/* ───────── guide: pot lifecycle + character dex ───────── */
+const LIFE = [
+  {ch:"말리기", note:"성형한 날부터 굽깎기 전까지. 앱이 예측하는 구간이에요.", items:[
+    {st:"WET", kind:"cup", when:"막 성형했거나 아직 물기가 많아요.", todo:"노출건조로 말리기 시작해요."},
+    {st:"DRYING", kind:"bowl", when:"겉부터 천천히 마르고 있어요.", todo:"그대로 두고, 작업실에 가면 만져 보고 기록해요."},
+    {st:"APPROACHING", kind:"vase", when:"몇 시간 안에 깎기 좋아져요.", todo:"갈 날이 멀면 상자에 넣어 늦춰요."},
+    {st:"READY", kind:"cup", when:"겉이 단단하고 아직 차가워요.", todo:"지금 굽깎기! 못 가면 밀폐 상자에 넣어 멈춰요.", best:true},
+    {st:"URGENT", kind:"bowl", when:"깎기 좋은 때가 끝나 가요.", todo:"최대한 빨리 깎거나 밀폐해요."},
+    {st:"OVERDRIED", kind:"plate", when:"너무 말라서 깎으면 가루가 나요.", todo:"무리해서 깎지 말고, 재생할지 선생님과 상의해요.", side:true}
+  ]},
+  {ch:"굽깎기", note:"앱에서 ‘굽깎기 완료’를 누르면 다음 단계로 자라요.", items:[
+    {st:"TRIMMED", kind:"cup", when:"굽을 깎았어요.", todo:"천천히 완전히 말린 뒤 초벌에 넣어요."}
+  ]},
+  {ch:"굽기와 꾸미기", note:"단계를 마칠 때마다 기물 화면에서 눌러 주세요.", items:[
+    {st:"BISQUE", kind:"bowl", when:"한 번 구워 단단해졌어요.", todo:"유약을 발라요."},
+    {st:"GLAZED", kind:"vase", when:"유약 옷을 입었어요.", todo:"재벌(두 번째 굽기)에 넣어요."},
+    {st:"DONE", kind:"cup", when:"완성!", todo:"써 보고 사진도 남겨요."}
+  ]}
+];
+const LIFE_EXTRA = [
+  {st:"UNKNOWN", kind:"other", lab:"확인 필요", when:"빨리 마른 경우와 늦게 마른 경우가 너무 달라 앱이 판단을 보류해요.", todo:"만져 보고 상태를 하나 눌러요."},
+  {st:"DRYING", kind:"bowl", paused:true, lab:"쉬는 중", e:"💤", when:"밀폐 상자 안에서 거의 안 말라요.", todo:"꺼내서 보관을 바꾸면 다시 마르기 시작해요."}
+];
+function lifeHtml(){
+  const card = it => `<div class="lf-it ${it.best ? "lf-best" : ""} ${it.side ? "lf-side" : ""}"><div class="ch-wrap st-${it.st}">${potSVG(it.kind, it.st, {paused:!!it.paused})}</div>
+      <div class="lf-tx"><span><b>${it.e || ST[it.st].e} ${it.lab || ST[it.st].lab}</b>${it.side ? ` <span class="xs muted">· 적정을 놓치면</span>` : ""}</span><span class="small">${it.when}</span><span class="small lf-todo">→ ${it.todo}</span></div></div>`;
+  return `<ol class="life">${LIFE.map((c, i) => `<li><div class="lf-ch"><span class="lf-n">${i + 1}</span><b>${c.ch}</b><span class="xs muted">${c.note}</span></div><div class="lf-list">${c.items.map(card).join("")}</div></li>`).join("")}</ol>
+    <h4 class="lf-sub">이럴 때도 있어요</h4><div class="lf-list">${LIFE_EXTRA.map(card).join("")}</div>
+    <p class="xs muted" style="margin-bottom:0">캐릭터 색은 흙이 마를수록 밝아지는 실제 변화를 따랐어요. 기물 종류(컵·보울·화병·접시)에 따라 모양이 달라요.</p>`;
+}
 function lab(now){
   const conds = [
     {nm:"노출건조", ch:{container:"none"}},
@@ -1420,8 +1459,13 @@ function lab(now){
   logs.sort((a, b) => b.o.at - a.o.at);
   const inRange = logs.filter(l => l.res === "예상 범위 안").length, judged = logs.filter(l => l.cls !== "g-unk").length;
   const logHtml = logs.length ? `<div class="tbl-wrap"><table><thead><tr><th>기물 · 시각</th><th>직접 확인</th><th>예측과 비교</th></tr></thead><tbody>${logs.map(l => `<tr><td>${esc(l.p.name)}<div class="xs muted">${fmt(l.o.at, l.o.approxH)}</div></td><td>${OBS[l.o.level] ? OBS[l.o.level].e + " " + OBS[l.o.level].lab : ""}</td><td><span class="grade ${l.cls}">${l.res}</span></td></tr>`).join("")}</tbody></table></div>` : `<p class="small muted">아직 관찰 기록이 없어요.</p>`;
-  const dex = ["WET","DRYING","APPROACHING","READY","URGENT","OVERDRIED","UNKNOWN","TRIMMED","BISQUE","GLAZED","DONE"].map((s, i) => `<div class="it st-${s}"><div class="ch-wrap">${potSVG(["cup","bowl","vase","plate","cup","bowl","other","vase","cup","bowl","vase"][i], s)}</div><span>${ST[s].e} ${ST[s].lab}</span></div>`).join("");
-  return `<header class="top"><div class="brand"><span class="eyebrow">예측의 근거</span><h1>실험 노트</h1><span class="tag">기준일 2026-10-21 · 기록이 쌓일수록 예측 범위가 좁아져요.</span></div></header>
+  return `<header class="top"><div class="brand"><span class="eyebrow">도움말</span><h1>가이드</h1><span class="tag">상태 고르는 법부터 예측의 근거까지.</span></div></header>
+  <section class="panel"><h3>🏺 기물의 일생 · 캐릭터 도감</h3>${lifeHtml()}</section>
+  <section class="panel"><h3>✋ 상태 고르는 법</h3>${howToHtml()}</section>
+  <section class="panel"><h3>📦 보관하면 얼마나 늦춰져요?</h3>${storageHelpHtml()}</section>
+  <div class="section-h"><h2>자주 묻는 질문</h2></div>${faqHtml()}
+  <div class="row" style="margin:14px 0"><button class="btn" data-act="tour">🧭 사용법 다시 보기</button><button class="btn" data-act="feedback">💬 의견 보내기</button></div>
+  <details class="evidence"><summary><span><b>🧪 예측의 근거</b><br><span class="xs muted">이 앱을 만든 사람의 쉐어공방 실험 기록이에요. 내 작업실과 다를 수 있어요.</span></span></summary>
   <section class="panel"><h3>예측 적중 기록</h3><p class="small muted" style="margin-top:0">상태를 기록할 때마다 그 순간의 예측과 비교해 저장해요. ${judged ? `지금까지 ${judged}번 중 ${inRange}번이 예상 범위 안이었어요.` : "비교할 수 있는 기록이 아직 없어요."} 범위 안 기록이 충분히 쌓이기 전까지는 신뢰도를 '보통'보다 높게 표시하지 않아요.</p>${logHtml}</section>
   <section class="panel"><h3>보관 조건별 건조 속도</h3><p class="small muted" style="margin-top:0">노출건조한 일반 흙을 100%로 둔 상대 속도예요. 근거 없는 조건은 범위를 넓게 잡았어요.</p><div class="tbl-wrap"><table><thead><tr><th>보관</th><th>상대 속도</th><th>근거</th></tr></thead><tbody>${rateRows}</tbody></table></div>
   <p class="xs muted">적정 시작은 노출건조한 일반 흙 기준 약 14~24시간, 종료는 24~34시간으로 잡았어요. 종료 상한은 EXP-003(36~40시간 과건조)보다 앞에 두었고, 수분 많은 흙은 8~20시간 늦게 계산해요. 이 숫자들은 가정이고, 기록이 쌓이면 가장 먼저 고칠 부분이에요.</p></section>
@@ -1438,7 +1482,7 @@ function lab(now){
     <div><h3>아직 모르는 것</h3><ol><li>부분 개방 박스의 정확한 건조 속도</li><li>스티로폼 박스 완전 밀폐 시 적정 상태 유지 기간</li><li>흙 종류별 건조 속도 차이</li><li>기물 크기·두께에 따른 영향</li><li>작업실 온습도에 따른 변화</li><li>월요일 성형 후 금요일 굽깎기를 위한 최적 조건</li></ol></div>
   </div></section>
   <div class="section-h"><h2>상태 캐릭터 도감</h2></div>
-  <section class="panel"><div class="dex">${dex}</div><p class="xs muted" style="margin-bottom:0">흙이 마를수록 색이 밝아지는 실제 변화를 따랐어요. 굽깎기 뒤에는 초벌(밝은 흙색) → 시유(유약 색) → 완성(윤기)으로 자라요. 과건조는 갈라짐 대신 회색 톤으로만 표현해요. 밀폐 보관 중인 기물은 잠든 얼굴로 바뀌어요.</p></section>`;
+  </details>`;
 }
 
 function checkinView(now){
@@ -1446,7 +1490,7 @@ function checkinView(now){
   const envRow = envLine();
   const head = `<div class="detail-top"><button class="btn sm ghost" data-act="ciClose">← 닫기</button></div>
     <header class="top" style="margin-top:4px"><div class="brand"><span class="eyebrow">작업실 체크인</span><h1>만져 본 기물을 골라요</h1>
-    <span class="tag">굽·바닥 기준으로 하나씩 눌러 주세요. 안 누른 기물은 기록하지 않아요. 보관을 바꾼 기물은 작업실 카드의 📦 보관으로 기록해요.</span></div></header>`;
+    <span class="tag">굽·바닥 기준으로 하나씩 눌러 주세요. 안 누른 기물은 기록하지 않아요. 보관을 바꾼 기물은 작업실 카드의 📦 보관으로 기록해요. <button class="linkbtn" data-act="howto">어떻게 판단해요?</button></span></div></header>`;
   if(!pots.length) return head + `<p class="muted">건조 중인 기물이 없어요.</p>`;
   {
     const picked = Object.keys(C.sel).length;
@@ -1569,8 +1613,47 @@ function importBackup(text){
   if(Array.isArray(d.batches)) for(const b of d.batches) if(b && typeof b.id === "string" && typeof b.name === "string" && !BATCHES.some(x => x.id === b.id)) BATCHES.push({id:b.id, name:b.name.slice(0, 20), createdAt:b.createdAt || Date.now()});
   if(Array.isArray(d.clays)){ const mine = userClays(); for(const c of d.clays) if(c && typeof c.id === "string" && typeof c.name === "string" && !getClays().some(x => x.id === c.id)) mine.push({id:c.id, name:c.name.slice(0, 20), type:CLAY_TYPES[c.type] ? c.type : "unknown", createdAt:c.createdAt || Date.now()}); lsSet(claysKey(USER.id), mine); }
   saveBatches(); saveLocal();
-  const fixed = applyDataFixes(); if(fixed) setTimeout(() => toast(fixed), 2800);
   return n;
+}
+const onbKey = id => "claygotchi.onboarded." + id, bkKey = id => "claygotchi.lastbackup." + id, bkSnoozeKey = id => "claygotchi.bksnooze." + id, A2HS_KEY = "claygotchi.a2hs.hide";
+const FEEDBACK_IG = "";  /* Instagram handle for feedback DMs, e.g. "claygotchi.app". Empty shows text only. */
+const STANDALONE = (() => { try { return !!(navigator.standalone || matchMedia("(display-mode: standalone)").matches); } catch { return false; } })();
+function nudges(now){
+  let h = "";
+  if(!NATIVE && !STANDALONE && !lsGet(A2HS_KEY, false)) h += `<div class="nudge">🏠 <span><b>홈 화면에 추가</b>해서 쓰면 기록이 더 안전하게 남아요. 사파리 아래 공유 버튼 → ‘홈 화면에 추가’</span><button class="linkbtn" data-act="a2hsHide">닫기</button></div>`;
+  if(POTS.length){
+    const last = lsGet(bkKey(USER.id), 0), snooze = lsGet(bkSnoozeKey(USER.id), 0);
+    const since = Math.min(...POTS.map(p => p.createdAt || p.formedAt || now));
+    if(now - Math.max(last, since) > 7 * DAY && now - snooze > 3 * DAY)
+      h += `<div class="nudge">📦 <span>${last ? `마지막 백업이 ${Math.floor((now - last) / DAY)}일 전이에요.` : "아직 백업한 적이 없어요."} 기록은 이 휴대폰에만 있어서, 가끔 백업해 두면 안전해요.</span><span class="row" style="gap:10px"><button class="linkbtn" data-act="copyBk">지금 백업</button><button class="linkbtn" data-act="bkLater">나중에</button></span></div>`;
+  }
+  return h;
+}
+function appInfoText(){
+  const ua = navigator.userAgent || "";
+  const dev = /iPhone|iPad/.test(ua) ? "iPhone/iPad" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "Mac" : "기타";
+  return `Claygotchi ${APP_VER} · ${NATIVE ? "iOS 앱" : STANDALONE ? "홈 화면 웹앱" : "브라우저"} · ${dev} · 기물 ${POTS.length}개 · 상태 기록 ${POTS.reduce((n, p) => n + p.events.filter(e => e.type === "obs").length, 0)}개`;
+}
+function welcomeSheet(){
+  const opts = {d1:"D1 백자토", porc:"다른 백자토", stone:"조합토·분청토", earth:"옹기토·테라코타", unknown:"모름"};
+  return `<form class="sheet" id="f-welcome" role="dialog" aria-label="시작하기"><div style="width:96px;margin:0 auto">${potSVG("bowl","READY",{still:true})}</div>
+    <h2 style="text-align:center">Claygotchi에 오신 걸 환영해요</h2>
+    <p class="hint" style="text-align:center">성형한 기물이 지금 얼마나 말랐는지, 언제 굽깎으러 가면 좋을지 알려드려요.</p>
+    <ul class="welcome-list">
+      <li>📱 <span><b>기록은 이 휴대폰에만</b> 저장돼요. 서버로 보내지 않고, 가입 정보도 받지 않아요.</span></li>
+      <li>🧪 <span><b>예측은 참고용</b>이에요. 처음엔 범위가 넓고, 작업실에서 만져 보고 상태를 기록할수록 내 작업실에 맞게 좁혀져요.</span></li>
+      ${NATIVE ? "" : `<li>🏠 <span>사파리 공유 버튼 → <b>‘홈 화면에 추가’</b>로 앱처럼 쓰면 기록이 더 안전해요.</span></li>`}
+    </ul>
+    <div class="field"><span class="lab">주로 쓰는 흙은?</span>${segInput("w-clay", opts, "d1")}<span class="hint">흙에 따라 깎기 좋은 시간의 길이가 달라요. 나중에 기물마다 바꿀 수 있어요.</span></div>
+    <div class="sheet-acts"><button type="submit" class="btn primary" style="flex:1;justify-content:center">시작하기</button></div></form>`;
+}
+function feedbackSheet(){
+  return `<div class="sheet" role="dialog" aria-label="의견 보내기"><h2>💬 의견 보내기</h2>
+    <p class="hint">예측이 틀렸던 때, 헷갈렸던 화면, 있었으면 하는 기능 뭐든 좋아요. 이 앱은 아무 데이터도 모으지 않아서 직접 보내 주시는 의견이 전부예요.</p>
+    ${FEEDBACK_IG ? `<p><a class="btn primary" href="https://instagram.com/${esc(FEEDBACK_IG)}" target="_blank" rel="noopener">인스타그램 DM 보내기 (@${esc(FEEDBACK_IG)})</a></p>` : `<p class="small">앱 링크를 받은 곳(인스타그램 DM)으로 보내 주세요.</p>`}
+    <p class="hint">아래 ‘앱 정보 복사’를 눌러 같이 붙여 주시면 원인을 찾기 쉬워요. 기록 내용은 들어가지 않아요.</p>
+    <pre class="infobox">${esc(appInfoText())}</pre>
+    <div class="sheet-acts"><button class="btn" data-act="copyInfo">📋 앱 정보 복사</button><button class="btn" data-act="close">닫기</button></div></div>`;
 }
 function accountSheet(){
   return `<div class="sheet" role="dialog" aria-label="계정"><h2>${esc(USER.nick)}님</h2><p class="hint">기물 ${POTS.length}개 · ${fmt(USER.createdAt)}부터 사용</p>
@@ -1581,7 +1664,9 @@ function accountSheet(){
       <button class="btn" data-act="pasteBk">📋 복사한 백업 붙여넣기</button>
       ${NATIVE ? `<button class="btn" data-act="toggleNotify">${lsGet(notifyKey(USER.id), false) ? "🔔 굽깎기 알림 켜짐 · 끄기" : "🔕 굽깎기 알림 꺼짐 · 켜기"}</button>` : ""}
       ${NATIVE && lsGet(notifyKey(USER.id), false) ? `<button class="btn" data-act="testNotify">🧪 1분 뒤 테스트 알림 받기</button>` : ""}
-      <button class="btn" data-act="toggleLab">${isLab() ? "🧪 실험 모드 켜짐 · 끄기" : "🧪 실험 모드 켜기"}</button>
+      <button class="btn" data-act="feedback">💬 의견 보내기</button>
+      <button class="btn" data-act="tour">🧭 사용법 다시 보기</button>
+      ${isDev() ? `<button class="btn" data-act="toggleLab">${isLab() ? "🧪 실험 모드 켜짐 · 끄기" : "🧪 실험 모드 켜기"}</button>` : ""}
       ${isLab() ? `<button class="btn" data-act="exportLab">📊 실험 기록 내보내기 (CSV · 실험 기물 ${POTS.filter(p => p.lab).length}개)</button>` : ""}
       <button class="btn" data-act="logout">🚪 로그아웃</button>
       <button class="btn" style="color:var(--urgent)" data-act="askDelUser">이 사용자와 기록 모두 삭제</button>
@@ -1590,10 +1675,17 @@ function accountSheet(){
       <input class="pin-input" style="margin-top:8px" type="password" id="d-pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" aria-label="PIN">
       <div class="row" style="margin-top:8px"><button type="submit" class="btn sm terra">삭제하기</button></div></form>` : ""}
     <p class="hint" style="margin-top:14px">기록은 이 기기에만 있어요. 앱을 지우거나 웹사이트 데이터를 지우면 같이 사라질 수 있으니 가끔 백업 파일을 저장해 두세요.</p>${isLab() ? `<p class="hint">실험 모드: 기물을 등록할 때 '실험 기물'로 고르면 무게·바닥 두께를 기록해요. 상태를 누르면 무게를 묻고, 굽깎기 때는 깎기 전·후 무게, 초벌 때는 마른 무게를 물어요. 내보낸 CSV 파일은 엑셀로 열려요.</p>` : ""}<p class="hint">다른 기기나 다른 버전으로 기록을 옮길 때는 ‘백업을 텍스트로 복사’ → 옮길 곳에서 ‘복사한 백업 붙여넣기’를 쓰면 돼요.</p>${NATIVE ? `<p class="hint">알림은 예상 적정 구간 2시간 전, 시작 무렵, 종료 3시간 전에 와요. 서버 없이 이 아이폰 안에서만 예약돼요. 위젯에는 ‘위젯에 표시’로 고른 기물이나 묶음이, 고르지 않으면 내 작업실 전체가 보여요.</p>` : ""}
+    <div class="ver"><button class="linkbtn verbtn" data-act="verTap">Claygotchi ${APP_VER}${isDev() ? " · 개발자 모드" : ""}</button>${isDev() ? ` <button class="linkbtn" data-act="devOff">끄기</button>` : ""}</div>
+    ${V.data.devAsk && !isDev() ? `<form id="f-dev" class="confirm-box" autocomplete="off">개발자 코드를 입력하세요.
+      <input class="pin-input" style="margin-top:8px" type="password" id="dev-code" inputmode="numeric" maxlength="8" aria-label="개발자 코드">
+      <div class="row" style="margin-top:8px"><button type="submit" class="btn sm">열기</button></div></form>` : ""}
     <div class="sheet-acts"><button class="btn" data-act="close">닫기</button></div></div>`;
 }
 function sheetHtml(){
   if(V.sheet === "account") return USER ? accountSheet() : "";
+  if(V.sheet === "welcome") return USER ? welcomeSheet() : "";
+  if(V.sheet === "feedback") return USER ? feedbackSheet() : "";
+  if(V.sheet === "howto") return howtoSheet();
   const now = Date.now();
   if(V.sheet === "add"){
     const prefs = getPrefs();
@@ -1698,7 +1790,7 @@ function sheetHtml(){
   if(!pot) return "";
   if(V.sheet === "obs") return `<form class="sheet" id="f-obs" role="dialog" aria-label="상태 기록"><h2>${esc(pot.name)} 상태 기록</h2><p class="hint">손끝으로 몸통과 바닥을 눌러 보고 가장 가까운 것을 골라 주세요.</p>
     ${timeFields("o-", now, "확인한 시각")}
-    <div class="field"><span class="lab">굽·바닥 상태</span><span class="hint">굽을 깎을 수 있는지는 바닥 쪽이 기준이에요. 바닥을 눌러 보고 골라 주세요.</span><div class="obs-opts">${Object.entries(OBS).map(([k, o], i) => `<input type="radio" name="o-level" id="o-${k}" value="${k}" ${i === 0 ? "required" : ""}><label for="o-${k}"><span class="e">${o.e}</span><b style="font-weight:500">${o.lab}</b><span class="s">${o.sub}</span></label>`).join("")}</div></div>
+    <div class="field"><span class="lab">굽·바닥 상태</span><span class="hint">굽을 깎을 수 있는지는 바닥 쪽이 기준이에요. 바닥을 눌러 보고 골라 주세요. <button type="button" class="linkbtn" data-act="howto">어떻게 판단해요?</button></span><div class="obs-opts">${Object.entries(OBS).map(([k, o], i) => `<input type="radio" name="o-level" id="o-${k}" value="${k}" ${i === 0 ? "required" : ""}><label for="o-${k}"><span class="e">${o.e}</span><b style="font-weight:500">${o.lab}</b><span class="s">${o.sub}</span></label>`).join("")}</div></div>
     ${isLabPot(pot) ? `<div class="field"><label for="o-w">🧪 무게 (g)</label><input type="number" id="o-w" min="1" step="0.5" inputmode="decimal" placeholder="만지기 전에 잰 무게"></div>` : ""}
     <div class="field"><span class="lab">입구는?</span>${segInput("o-rim", RIM, "same")}</div>
     <div class="field"><label for="o-note">메모 (선택)</label><textarea id="o-note" placeholder="예: 손잡이 붙일 자리도 적당함"></textarea></div>
@@ -1731,7 +1823,7 @@ function render(){
   if(!USER){ $app.innerHTML = loginScreen(); const f = document.getElementById("l-pin") || document.getElementById("u-nick"); if(f && !f.disabled) setTimeout(() => f.focus({preventScroll:true}), 30); return; }
   const now = Date.now();
   let html = V.checkin ? checkinView(now) : V.detail ? detail(now) : V.tab === "plan" ? planner(now) : V.tab === "lab" ? lab(now) : studio(now);
-  const tabs = [["studio","🏺","작업실"],["plan","🗓️","언제 갈까"],["lab","🧪","실험 노트"]];
+  const tabs = [["studio","🏺","작업실"],["plan","🗓️","언제 갈까"],["lab","📖","가이드"]];
   html += `<nav class="tabbar" aria-label="화면"><div class="in">${tabs.map(([k, i, l]) => `<button class="tab" data-act="tab" data-tab="${k}" ${V.tab === k && !V.detail ? 'aria-current="page"' : ""}><span class="ic" aria-hidden="true">${i}</span>${l}</button>`).join("")}</div></nav>`;
   const focusId = document.activeElement && document.activeElement.id;
   $app.innerHTML = html;
@@ -1795,6 +1887,29 @@ document.addEventListener("click", async ev => {
       } catch { toast("알림 예약에 실패했어요. 설정 → Claygotchi → 알림을 확인해 주세요."); }
       break;
     }
+    case "verTap": {
+      if(isDev()) break;
+      V.data.verTaps = (V.data.verTaps || 0) + 1;
+      if(V.data.verTaps >= 7){ V.data.devAsk = true; $sheet.innerHTML = `<div class="scrim" data-act="scrim">${sheetHtml()}</div>`; const d = document.getElementById("dev-code"); if(d) d.focus(); }
+      else if(V.data.verTaps >= 4) toast(`개발자 모드까지 ${7 - V.data.verTaps}번`);
+      break;
+    }
+    case "devOff": lsDel(DEV_KEY); V.data.verTaps = 0; V.data.devAsk = false; toast("개발자 모드를 껐어요. 실험 기록은 그대로예요."); $sheet.innerHTML = `<div class="scrim" data-act="scrim">${sheetHtml()}</div>`; render(); break;
+    case "feedback": openSheet("feedback", {}); break;
+    case "howto": {
+      if(V.sheet && V.sheet !== "howto"){ const back = document.querySelector(".scrim"); if(back) back.style.display = "none"; const box = document.createElement("div"); box.className = "scrim howto-layer"; box.innerHTML = howtoSheet().replace('data-act="close"', 'data-act="howtoClose"'); document.body.appendChild(box); }
+      else openSheet("howto", {});
+      break;
+    }
+    case "howtoClose": { document.querySelectorAll(".howto-layer").forEach(n => n.remove()); const back = document.querySelector(".scrim"); if(back) back.style.display = ""; break; }
+    case "copyInfo": {
+      const t = appInfoText();
+      try { navigator.clipboard.writeText(t).then(() => toast("앱 정보를 복사했어요. DM에 붙여 넣어 주세요."), () => toast("길게 눌러 복사해 주세요.")); } catch { toast("길게 눌러 복사해 주세요."); }
+      break;
+    }
+    case "tour": closeSheet(); V.tab = "studio"; V.detail = null; V.checkin = null; render(); window.scrollTo(0, 0); setTimeout(startTour, 200); break;
+    case "bkLater": lsSet(bkSnoozeKey(USER.id), Date.now()); render(); break;
+    case "a2hsHide": lsSet(A2HS_KEY, true); render(); break;
     case "toggleLab": {
       if(!USER) break; lsSet(labKey(USER.id), !isLab());
       toast(isLab() ? "🧪 실험 모드를 켰어요. 새 기물을 '실험 기물'로 등록해 보세요." : "실험 모드를 껐어요. 기록은 그대로예요.");
@@ -1823,10 +1938,11 @@ document.addEventListener("click", async ev => {
     case "exportBk": {
       const d = new Date(), name = `claygotchi-backup-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}.json`;
       const blob = new Blob([JSON.stringify({app:"claygotchi", v:1, exportedAt:Date.now(), pots:POTS, batches:BATCHES, clays:userClays()}, null, 1)], {type:"application/json"});
-      if(await shareFile(name, blob, "Claygotchi 백업")) toast("백업 파일을 만들었어요."); break;
+      if(await shareFile(name, blob, "Claygotchi 백업")){ lsSet(bkKey(USER.id), Date.now()); toast("백업 파일을 만들었어요."); render(); } break;
     }
     case "copyBk": case "copyBkAgain": {
       const text = act === "copyBk" ? backupText() : V.data.text;
+      lsSet(bkKey(USER.id), Date.now());
       let ok = false;
       try { if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(() => toast("백업 텍스트를 복사했어요."), () => toast("길게 눌러 전체 선택 후 복사해 주세요.")); ok = true; } } catch {}
       openSheet("bkText", {text, copied:ok});
@@ -1835,11 +1951,6 @@ document.addEventListener("click", async ev => {
     }
     case "pasteBk": openSheet("paste", {}); break;
     case "toggleDone": V.showDone = !V.showDone; render(); break;
-    case "import": {
-      const have = new Set(POTS.map(p => p.id));
-      for(const p of exp002Pots()) if(!have.has(p.id)) await savePot(p);
-      toast("EXP-002 컵과 보울을 가져왔어요."); break;
-    }
     case "trim": {
       const pot = POTS.find(p => p.id === id); if(!pot) return;
       if(isLabPot(pot)){ openSheet("labTrim", {id}); const w = document.getElementById("t-wb"); if(w) w.focus(); break; }
@@ -1978,7 +2089,7 @@ document.addEventListener("submit", async ev => {
     const u = {id:"u" + randHex(8), nick, salt, hash:await hashPin(salt, pin), kind:kinds[USERS.length % kinds.length], createdAt:Date.now()};
     USERS.push(u);
     if(!lsSet(USERS_KEY, USERS)){ USERS.pop(); return fail("이 기기에 저장할 수 없어요. 사파리 개인정보 보호 모드인지 확인해 주세요."); }
-    signIn(u, f.querySelector("#u-keep").checked); toast(`${nick}님의 작업실이 열렸어요.`);
+    signIn(u, f.querySelector("#u-keep").checked);
     return;
   }
   if(f.id === "f-deluser"){
@@ -2013,6 +2124,17 @@ document.addEventListener("submit", async ev => {
     lsSet(prefsKey(USER.id), {kind, clayBodyId:info.clayBodyId, size:info.size, thick:info.thick, clay:info.clay, exp:expName || (prefs0 && prefs0.exp) || undefined});
     closeSheet(); saveLocal(); V.detail = null; V.checkin = null; V.tab = "studio"; render();
     toast(n > 1 ? `${names[0]} 외 ${n - 1}개 탄생! 🏺` : `${names[0]} 탄생! 🏺`); return;
+  }
+  if(f.id === "f-dev"){
+    if(f.querySelector("#dev-code").value.trim() === DEV_CODE){ lsSet(DEV_KEY, true); V.data.devAsk = false; toast("🛠️ 개발자 모드를 열었어요. 계정 메뉴에 실험 모드가 보여요."); $sheet.innerHTML = `<div class="scrim" data-act="scrim">${sheetHtml()}</div>`; render(); }
+    else { toast("코드가 맞지 않아요."); V.data.verTaps = 0; V.data.devAsk = false; $sheet.innerHTML = `<div class="scrim" data-act="scrim">${sheetHtml()}</div>`; }
+    return;
+  }
+  if(f.id === "f-welcome"){
+    const v = radio(f, "w-clay") || "unknown";
+    lsSet(prefsKey(USER.id), {...getPrefs(), clayBodyId:v === "unknown" ? null : v});
+    lsSet(onbKey(USER.id), true);
+    closeSheet(); setTimeout(startTour, 200); return;
   }
   if(f.id === "f-env"){
     const num = id => { const n = parseFloat(f.querySelector(id).value); return isFinite(n) ? Math.round(n * 10) / 10 : null; };
@@ -2054,6 +2176,68 @@ document.addEventListener("submit", async ev => {
   }
 });
 setInterval(() => { if(!USER) return; if(document.activeElement && document.activeElement.id === "planT") return; render(); }, 60000);
+
+/* ───────── first-run tour (coachmarks). Steps whose target is missing show centered. ───────── */
+const TOUR = [
+  {sel:null, ch:"READY", title:"둘러보기", body:"네 가지만 알면 바로 쓸 수 있어요.", next:"시작"},
+  {sel:'.top [data-act="add"]', title:"1. 성형하면 등록해요", body:"종류와 처음 보관(노출건조, 상자 등)만 고르면 돼요. 여러 개를 한 번에 등록할 수도 있어요."},
+  {sel:".card .quickq", title:"2. 만져 보고 하나만 눌러요", body:"작업실에서 굽·바닥을 만져 보고 가장 가까운 상태를 누르면 기록돼요. 기록할수록 내 작업실에 맞게 예측이 좁혀져요."},
+  {sel:'[data-act="checkin"]', title:"3. 작업실에 가면 한 번에", body:"기물이 여러 개면 ‘작업실 체크인’에서 한 화면에 차례로 기록할 수 있어요."},
+  {sel:'.tab[data-tab="plan"]', title:"4. 언제 갈지 알려줘요", body:"갈 수 있는 날을 등록하면, 그중 언제 가면 깎기 좋을지 기물별로 보여줘요."},
+  {sel:null, ch:"DONE", title:"준비 끝!", body:"첫 기물을 등록해 보세요. 이 안내는 계정 메뉴의 ‘사용법 다시 보기’에서 언제든 다시 볼 수 있어요.", next:"시작하기"}
+];
+let tourI = 0, tourEls = null;
+function startTour(){ tourI = 0; tourOpen(); }
+function tourOpen(){
+  tourClose();
+  const block = document.createElement("div"); block.className = "cm-block";
+  const hole = document.createElement("div"); hole.className = "cm-hole none";
+  const tip = document.createElement("div"); tip.className = "cm-tip"; tip.setAttribute("role", "dialog"); tip.setAttribute("aria-live", "polite");
+  document.body.append(block, hole, tip);
+  tourEls = {block, hole, tip};
+  block.addEventListener("click", e => e.stopPropagation(), true);
+  tourShow();
+}
+function tourClose(){ if(tourEls){ tourEls.block.remove(); tourEls.hole.remove(); tourEls.tip.remove(); tourEls = null; } }
+function tourShow(){
+  const st = TOUR[tourI], t = st.sel ? document.querySelector(st.sel) : null;
+  const dots = TOUR.map((_, k) => `<i class="${k === tourI ? "on" : ""}"></i>`).join("");
+  tourEls.tip.innerHTML = `${!t && st.ch ? `<div style="width:88px;margin:0 auto">${potSVG(st.ch === "DONE" ? "cup" : "bowl", "READY", {still:true})}</div>` : ""}<h3>${st.title}</h3><p>${st.body}</p>
+    <div class="cm-foot"><div class="cm-dots" aria-label="${tourI + 1} / ${TOUR.length}">${dots}</div><span class="sp"></span>
+    ${tourI < TOUR.length - 1 ? `<button class="btn sm ghost" data-cm="skip">건너뛰기</button>` : ""}
+    ${tourI > 0 && tourI < TOUR.length - 1 ? `<button class="btn sm" data-cm="prev">이전</button>` : ""}
+    <button class="btn sm primary" data-cm="next">${st.next || "다음"}</button></div>`;
+  tourEls.tip.querySelectorAll("[data-cm]").forEach(b => b.onclick = ev => {
+    ev.stopPropagation();
+    const a = b.dataset.cm;
+    if(a === "skip") return tourClose();
+    if(a === "prev"){ tourI = Math.max(0, tourI - 1); return tourShow(); }
+    if(tourI >= TOUR.length - 1) return tourClose();
+    tourI++; tourShow();
+  });
+  if(!t){
+    tourEls.hole.className = "cm-hole none";
+    Object.assign(tourEls.tip.style, {top:"50%", bottom:"auto", transform:"translateY(-50%)"});
+    return;
+  }
+  tourEls.tip.style.transform = "none";
+  if(!t.closest(".tabbar")) t.scrollIntoView({block:"center", behavior:"instant"});
+  requestAnimationFrame(() => tourPlace(t));
+}
+function tourPlace(t){
+  if(!tourEls) return;
+  const r = t.getBoundingClientRect(), pad = 8, vh = window.innerHeight;
+  Object.assign(tourEls.hole.style, {left:(r.left - pad) + "px", top:(r.top - pad) + "px", width:(r.width + pad * 2) + "px", height:(r.height + pad * 2) + "px"});
+  tourEls.hole.className = "cm-hole";
+  const below = r.bottom + pad + 16, tipH = tourEls.tip.offsetHeight;
+  const ax = Math.max(24, Math.min(window.innerWidth - 24, r.left + r.width / 2));
+  let arrow;
+  if(below + tipH < vh - 16){ tourEls.tip.style.top = below + "px"; tourEls.tip.style.bottom = "auto"; arrow = "up"; }
+  else { tourEls.tip.style.top = "auto"; tourEls.tip.style.bottom = (vh - r.top + pad + 16) + "px"; arrow = "down"; }
+  const tr = tourEls.tip.getBoundingClientRect();
+  tourEls.tip.insertAdjacentHTML("afterbegin", `<span class="cm-arrow ${arrow}" style="--ax:${ax - tr.left}px"></span>`);
+}
+window.addEventListener("resize", () => { if(tourEls) tourShow(); });
 
 /* ───────── boot ───────── */
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && USER){ if(!V.sheet) render(); scheduleSync(); } });
